@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C7 - متجر الألعاب الإلكترونية</title>
+    <style>
+        /* تنسيقات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #1a237e;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #1a237e, #64b5f6);
+        }
+
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #303f9f 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #64b5f6, #bbdefb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #64b5f6;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(100, 181, 246, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #42a5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(100, 181, 246, 0.4);
+        }
+
+        /* قسم المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a237e;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #1a237e;
+            font-size: 18px;
+        }
+
+        .add-to-cart {
+            background: #64b5f6;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #42a5f5;
+        }
+
+        /* قسم المميزات */
+        .features {
+            background: white;
+            padding: 50px 0;
+            margin: 50px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            background: #f8fbff;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #1a237e;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #1a237e;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- تضمين الهيدر -->
+    <div id="header-placeholder"></div>
+
+    <main>
+        <!-- قسم الهيرو -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>مرحباً بكم في متجر C7</h1>
+                    <p>اكتشف أحدث ألعاب الفيديو، الأجهزة، والاكسسوارات بأفضل الأسعار. نحن نقدم تجربة تسوق استثنائية لعشاق الألعاب.</p>
+                    <a href="#" class="cta-button">تسوق الآن</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المنتجات المميزة -->
+        <section class="container">
+            <div class="section-title">
+                <h2>منتجاتنا المميزة</h2>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🎮</div>
+                    <div class="product-info">
+                        <h3>جهاز بلايستيشن 5</h3>
+                        <p>أحدث جهاز ألعاب من سوني مع دعم 4K و 120fps</p>
+                        <div class="product-price">
+                            <span class="price">2,499 ر.س</span>
+                            <button class="add-to-cart">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🎯</div>
+                    <div class="product-info">
+                        <h3>لعبة God of War Ragnarök</h3>
+                        <p>أحدث إصدار من سلسلة God of War الأسطورية</p>
+                        <div class="product-price">
+                            <span class="price">299 ر.س</span>
+                            <button class="add-to-cart">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">🎧</div>
+                    <div class="product-info">
+                        <h3>سماعات الألعاب Pro Gamer</h3>
+                        <p>سماعات عالية الجودة مع إلغاء الضوضاء</p>
+                        <div class="product-price">
+                            <span class="price">449 ر.س</span>
+                            <button class="add-to-cart">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">⌨️</div>
+                    <div class="product-info">
+                        <h3>لوحة مفاتيح ميكانيكية</h3>
+                        <p>لوحة مفاتيح ألعاب ميكانيكية مع إضاءة RGB</p>
+                        <div class="product-price">
+                            <span class="price">399 ر.س</span>
+                            <button class="add-to-cart">أضف للسلة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المميزات -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>لماذا تختار C7؟</h2>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚚</div>
+                        <h3>شحن سريع ومجاني</h3>
+                        <p>شحن مجاني لجميع الطلبات فوق 200 ر.س وتوصيل خلال 24-48 ساعة</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3>ضمان الجودة</h3>
+                        <p>جميع منتجاتنا أصلية ومدعومة بضمان من الشركة المصنعة</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>دعم فني متخصص</h3>
+                        <p>فريق دعم فني متاح على مدار الساعة لمساعدتك في أي استفسار</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">↩️</div>
+                        <h3>سياسة إرجاع مرنة</h3>
+                        <p>إمكانية إرجاع المنتج خلال 14 يومًا من تاريخ الاستلام</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تضمين الفوتر -->
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // دالة لتحميل الملفات الخارجية
+        function loadExternalFile(elementId, filePath) {
+            fetch(filePath)
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById(elementId).innerHTML = data;
+                })
+                .catch(error => {
+                    console.error('Error loading file:', error);
+                });
+        }
+
+        // تحميل الهيدر والفوتر عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadExternalFile('header-placeholder', 'header.html');
+            loadExternalFile('footer-placeholder', 'footer.html');
+        });
+
+        // تفعيل أزرار إضافة إلى السلة
+        document.addEventListener('click', function(e) {
+            if(e.target.classList.contains('add-to-cart')) {
+                alert('تمت إضافة المنتج إلى سلة التسوق!');
+            }
+        });
+    </script>
+</body>
+</html>
